@@ -1,0 +1,27 @@
+# Build artifacts
+build/
+engine/build/
+engine/logs/
+*.o
+*.tmp
+.DS_Store
+*.log
+
+# Copyrighted game binaries, data, and lifted AOT output (NEVER commit to Git!)
+input/
+engine/generated/
+*.exe
+*.pak
+*.PAK
+*.sav
+*.dll
+d3d.ini
+system.ini
+
+# Local third-party clones & upscaling tools
+third_party/zydis/
+engine/tools/SDL-release-2.32.10/
+tools/
+upscale_compare/
+hd_textures/
+venv/

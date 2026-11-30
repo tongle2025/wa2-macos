@@ -1,0 +1,55 @@
+{
+  "schema": "wa2.porting-contract.v1",
+  "shared_game_sources": ["game", "engine", "recompiled", "generated/shared-aot"],
+  "native_game_sources": ["game", "engine"],
+  "platform_adapters": ["platform", "android/native", "android/app"],
+  "rules": {
+    "one_game_implementation_for_all_platforms": true,
+    "one_aot_source_set_for_all_host_architectures": true,
+    "platform_specific_game_logic_forbidden": true,
+    "runtime_instruction_decoder_forbidden": true,
+    "jit_forbidden": true,
+    "unknown_game_commands_must_fail": true,
+    "unknown_indirect_targets_must_fail": true,
+    "movie_failures_skip_with_diagnostics": true,
+    "keep_original_pak_files_external": true,
+    "android_resource_directory": "user-selected",
+    "android_resource_directory_name_required": false,
+    "android_resource_directory_user_selectable": true,
+    "source_executable_analysis_allowed": false,
+    "source_executable_analysis_exceptions": [
+      {
+        "program": "special-contents-cn",
+        "filename": "WA2_Special_cn.exe",
+        "sha256": "1a93d3126a90c68d07c0f79ec19e3b282b3084538e1f92c3456525ba93103ae1",
+        "authorized_on": "2026-11-20",
+        "static_analysis_only": true
+      },
+      {
+        "program": "special-contents-en",
+        "filename": "WA2_Special_en.exe",
+        "sha256": "849fd5e414a0ee2b34cec65aba4981c6101f9a59d57b6299c832ae77080b9736",
+        "authorized_on": "2026-11-21",
+        "static_analysis_only": true,
+        "shared_special_code_required": true
+      }
+    ],
+    "screen_monitoring_allowed": false,
+    "game_launch_during_development_allowed": false,
+    "maximum_build_jobs": 1
+  },
+  "migration": {
+    "target": "shared-aot",
+    "target_changed_on": "2026-11-08",
+    "native_engine_retained_as_experimental": true,
+    "native_game_logic_shared_by_all_platforms": true,
+    "native_target_recompiled_game_link_forbidden": true,
+    "native_target_guest_cpu_and_memory_forbidden": true,
+    "current_release_backend": "shared-aot",
+    "native_engine_is_complete": false,
+    "legacy_windows_backend": "port",
+    "legacy_windows_backend_is_cross_platform": false,
+    "shared_aot_is_complete": false,
+    "complete_gameplay_verified": false
+  }
+}
