@@ -22,17 +22,16 @@ brew install cmake sdl2 ffmpeg
 ```
 脚本会自动拉取 `zydis`、编译 macOS ARM64 原生 `winrecomp`、生成 D3D9 ABI 头文件，并完成全部 140,006 条指令的静态重编译（输出到 `engine/generated/`）。
 
-### 3. 编译原生可执行文件 `WA2_macOS_arm64`
+### 3. 编译并打包 `/Applications/WHITE ALBUM2.app`
 ```bash
-./scripts/build_macos.sh
+./scripts/build_app.sh
 ```
 
-### 4. 运行游戏与存档位置
-- 直接运行（可通过 `WA2_GAME_ROOT` 环境变量指定游戏数据目录）：
-  ```bash
-  WA2_GAME_ROOT="/path/to/WHITE ALBUM2" ./scripts/launch_wa2.command
-  ```
-- **存档位置**：位于游戏根目录下的 `documents/Leaf/WHITE ALBUM2/`（与 Windows `Documents\Leaf\WHITE ALBUM2\*.sav` 完全互通）。
+### 4. 放入你拥有的游戏数据与存档
+- 将原版游戏运行所需文件（`*.pak` / `*.PAK`、`IC/`、`grp/`、`mv000.ass`、`system.ini`、`d3d.ini`）放入：
+  `/Applications/WHITE ALBUM2.app/Contents/Resources/game/`
+- **独立存档目录（独立存档目录）**：
+  `~/Library/Application Support/WHITE ALBUM2/`（与 Windows `Documents\Leaf\WHITE ALBUM2\*.sav` 完全互通；启动器会自动软链接，重新打包覆盖 `.app` 不会丢失存档）。
 
 ## 给 AI 助手的说明
 换设备或开新会话继续开发时，请直接让 AI 先阅读根目录的 [`AGENTS.md`](./AGENTS.md)。

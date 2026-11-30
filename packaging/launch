@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+RES="$DIR/../Resources/game"
+SAVE_ROOT="$HOME/Library/Application Support/WHITE ALBUM2"
+
+mkdir -p "$SAVE_ROOT/documents/Leaf/WHITE ALBUM2"
+
+# Seed default ini files into SAVE_ROOT on first run if present in Resources/game
+for ini in system.ini d3d.ini; do
+    if [ ! -f "$SAVE_ROOT/$ini" ] && [ -f "$RES/$ini" ]; then
+        cp "$RES/$ini" "$SAVE_ROOT/$ini"
+    fi
+done
+
+export DYLD_FALLBACK_LIBRARY_PATH="/opt/homebrew/lib:/opt/homebrew/opt/sdl2-compat/lib:/opt/homebrew/opt/ffmpeg/lib"
+exec "$DIR/WA2_macOS_arm64" --root "$RES" --save-dir "$SAVE_ROOT" "$@"

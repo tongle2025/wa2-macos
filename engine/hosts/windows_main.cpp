@@ -21,17 +21,19 @@ int main(int argc,char** argv){
     try{SDL_SetMainReady();char* value=SDL_GetBasePath();if(!value)throw std::runtime_error(SDL_GetError());std::filesystem::path base;
         try{base=std::filesystem::u8path(value);SDL_free(value);}catch(...){SDL_free(value);throw;}
         wa2::host::Startup startup;startup.options.data_root=resource_root(base);startup.options.allow_file_write=true;
-        std::filesystem::path external_subtitles;
+        std::filesystem::path external_subtitles,save_root;
         std::vector<std::string_view> arguments;for(int n=1;n<argc;++n)arguments.emplace_back(argv[n]);
         for(std::size_t n=0;n<arguments.size();++n){const std::string argument(arguments[n]);if(argument=="--root" && n+1<arguments.size())startup.options.data_root=std::filesystem::u8path(arguments[++n]);
+            else if(argument=="--save-dir" && n+1<arguments.size())save_root=std::filesystem::u8path(arguments[++n]);
             else if(argument=="--report" && n+1<arguments.size())startup.report_file=std::filesystem::u8path(arguments[++n]);
             else if(argument=="--no-pause")continue;
             else if(argument=="--test-mode")startup.test_mode=true;
             else if(argument=="--subtitles" && n+1<arguments.size())external_subtitles=std::filesystem::u8path(arguments[++n]);
             else if(wa2::resource::language_launch_option(arguments,n,startup.language))continue;
-            else if(argument=="--help"){std::cout<<"Place this program beside the original PAKs, or use --root <resource directory>.\n--test-mode uses separate chapter-unlocked saves.\n--language zh-CN|ja-JP|en-US|uk-UA selects matching resources (default zh-CN).\nEnglish uses en.pak + fon_en.pak; Ukrainian uses ua.pak + font_ua.pak. Keep original script.pak for base data.\n--subtitles <file> selects UTF-8 sub.yaml or Todokanai captions.\n--no-chinese-subtitles disables the supplementary captions.\n";return 0;}else throw std::runtime_error("Unknown launch argument: "+argument);}
+            else if(argument=="--help"){std::cout<<"Place this program beside the original PAKs, or use --root <resource directory>.\n--save-dir <dir> stores saves and ini files outside the resource root.\n--test-mode uses separate chapter-unlocked saves.\n--language zh-CN|ja-JP|en-US|uk-UA selects matching resources (default zh-CN).\nEnglish uses en.pak + fon_en.pak; Ukrainian uses ua.pak + font_ua.pak. Keep original script.pak for base data.\n--subtitles <file> selects UTF-8 sub.yaml or Todokanai captions.\n--no-chinese-subtitles disables the supplementary captions.\n";return 0;}else throw std::runtime_error("Unknown launch argument: "+argument);}
         if(!external_subtitles.empty() && startup.language.chinese_subtitles)startup.captions=wa2::platform::subtitle_file(external_subtitles.is_absolute()?external_subtitles:startup.options.data_root/external_subtitles);
-        startup.files=wa2::platform::compat::local_files(startup.options.data_root);
+        if(!save_root.empty())std::filesystem::create_directories(save_root);
+        startup.files=wa2::platform::compat::local_files(save_root.empty()?startup.options.data_root:save_root);
         wa2::window::SdlHostOptions options;options.widgets=wa2::window::native_widgets();startup.window=wa2::window::sdl_host(std::move(options));
         return int(wa2::host::run(std::move(startup)));
     }catch(const std::exception& error){std::cerr<<error.what()<<'\n';SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"WA2 startup failed",error.what(),nullptr);return 1;}

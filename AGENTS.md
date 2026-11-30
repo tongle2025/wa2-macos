@@ -24,7 +24,10 @@
 | `engine/platform/compat/shell_macos.cpp` | macOS POSIX/Shell 兼容层 |
 | `engine/platform/subtitle_font_macos.cpp` | CoreText 外挂字幕字体渲染 |
 | `scripts/lift_wa2.sh` | 一键拉取 Zydis、编译 `winrecomp` 并从 `WA2_chs.exe` 生成 `engine/generated/` |
-| `scripts/build_macos.sh` | 一键 CMake 编译 `engine/build/macos-arm64/WA2_macOS_arm64` |
+| `scripts/build_app.sh` | 一键编译、打包并 ad-hoc 签名 `/Applications/WHITE ALBUM2.app` |
+| `scripts/build_macos.sh` | 仅增量编译 `engine/build/macos-arm64/WA2_macOS_arm64` |
+| `packaging/` | `Info.plist`、`launch`（通过 `--save-dir` 挂载外部存档目录）、`AppIcon.icns` |
+| `/Applications/WHITE ALBUM2.app/Contents/Resources/game/` | 运行时游戏数据目录（`*.pak`、`IC/`、`grp/`、`mv000.ass`、`system.ini`、`d3d.ini`） |
 | `scripts/launch_wa2.command` | 双击启动脚本（支持 `WA2_GAME_ROOT` 环境变量指定游戏资源目录） |
 | `scripts/gen_graphics_abi_macos.py` | 基于 `scripts/d3d9-headers/`（MinGW-w64 头文件）生成 D3D9 `source_abi.hpp` |
 | `scripts/gen_static_and_aot.py` | 生成 `static-data`、`shared-aot`、`codepages`（含额外 4 个汉化版入口种子） |
