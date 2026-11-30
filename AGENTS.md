@@ -69,5 +69,6 @@ brew install cmake sdl2 ffmpeg
    - `engine/recompiled/CMakeLists.txt` 中 `WA2_ENABLE_DERIVED_FASTPATHS` 在 `APPLE` 下默认 `OFF`（跳过 Android 专用快速路径与缺失的 `chroma-reference/reference.cpp`）。
 8. **原版资源与版权红线**：
    - 绝不修改游戏原版 `.pak` / `.exe` / 用户原始存档；绝不将 `WA2_chs.exe`、`*.pak`、`*.sav` 或 `engine/generated/` 提交到 Git 仓库。
-9. **修改后自动同步 GitHub**：
-   - 每次完成代码、脚本或文档修改并验证通过后，**自动**执行 `git add`、`git commit`（附清晰简短的提交说明）并 `git push origin main` 同步到私有仓库 `tongle2025/wa2-macos`，无需等待用户额外提醒（提交前务必确认不包含任何版权素材或构建产物）。
+9. **里程碑收尾再提交 GitHub**：
+   - 平时调试、试错和小改动**不要**自动 `git commit` / `git push`，保持 `main` 分支历史干净。
+   - 待一个完整功能或修复经用户验收通过、或本轮开发收尾时，主动汇总未提交改动并询问用户是否整理成一次提交推送到 `tongle2025/wa2-macos`，确认后再执行（提交前务必确认不包含任何版权素材或构建产物）。
