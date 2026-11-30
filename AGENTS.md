@@ -29,6 +29,7 @@
 | `scripts/gen_graphics_abi_macos.py` | 基于 `scripts/d3d9-headers/`（MinGW-w64 头文件）生成 D3D9 `source_abi.hpp` |
 | `scripts/gen_static_and_aot.py` | 生成 `static-data`、`shared-aot`、`codepages`（含额外 4 个汉化版入口种子） |
 | `scripts/py39compat/sitecustomize.py` | 兼容 macOS 系统自带 Python 3.9（补丁 `Path.write_text(..., newline=...)`） |
+| `~/Library/Application Support/WHITE ALBUM2/` | 打包 `.app` 后的独立存档目录（独立存档目录） |
 
 ### 依赖安装（macOS Apple Silicon）
 ```bash
@@ -68,3 +69,5 @@ brew install cmake sdl2 ffmpeg
    - `engine/recompiled/CMakeLists.txt` 中 `WA2_ENABLE_DERIVED_FASTPATHS` 在 `APPLE` 下默认 `OFF`（跳过 Android 专用快速路径与缺失的 `chroma-reference/reference.cpp`）。
 8. **原版资源与版权红线**：
    - 绝不修改游戏原版 `.pak` / `.exe` / 用户原始存档；绝不将 `WA2_chs.exe`、`*.pak`、`*.sav` 或 `engine/generated/` 提交到 Git 仓库。
+9. **修改后自动同步 GitHub**：
+   - 每次完成代码、脚本或文档修改并验证通过后，**自动**执行 `git add`、`git commit`（附清晰简短的提交说明）并 `git push origin main` 同步到私有仓库 `tongle2025/wa2-macos`，无需等待用户额外提醒（提交前务必确认不包含任何版权素材或构建产物）。
