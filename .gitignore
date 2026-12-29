@@ -11,6 +11,8 @@ engine/logs/
 input/
 engine/generated/
 packaging/AppIcon.icns
+packaging/AppIcon_sc.icns
+.venv-lift/
 *.exe
 *.pak
 *.PAK

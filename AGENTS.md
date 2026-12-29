@@ -24,9 +24,12 @@
 | `engine/platform/compat/shell_macos.cpp` | macOS POSIX/Shell 兼容层 |
 | `engine/platform/subtitle_font_macos.cpp` | CoreText 外挂字幕字体渲染 |
 | `scripts/lift_wa2.sh` | 一键拉取 Zydis、编译 `winrecomp` 并从 `WA2_chs.exe` 生成 `engine/generated/` |
+| `scripts/lift_sc.sh` & `scripts/gen_sc_aot_macos.py` | 从 `WA2_Special_cn.exe` 生成 `engine/generated/special-contents/aot/`（使用原生 `winrecomp` + 隔离 Python 3.11 venv + Ghidra Headless） |
 | `scripts/build_app.sh` | 一键编译、打包并 ad-hoc 签名 `/Applications/WHITE ALBUM2.app` |
+| `scripts/build_sc_app.sh` | 一键编译、打包并 ad-hoc 签名独立 `/Applications/WHITE ALBUM2 Special Contents.app` |
 | `scripts/build_macos.sh` | 仅增量编译 `engine/build/macos-arm64/WA2_macOS_arm64` |
-| `packaging/` | `Info.plist`、`launch`（通过 `--save-dir` 挂载外部存档目录）；可选的自定义 `AppIcon.icns` 已被 `.gitignore` 忽略 |
+| `scripts/build_sc_macos.sh` | 仅增量编译 `engine/build/macos-arm64-sc/WA2_Special_macOS_arm64`（支持 `--checks` 开启无头单测） |
+| `packaging/` | `Info.plist`/`launch`（本体）与 `Info_sc.plist`/`launch_sc`（SC，自动检测字幕三件套并通过 `--save-dir` 隔离存档）；可选 `AppIcon*.icns` 已被 `.gitignore` 忽略 |
 | `/Applications/WHITE ALBUM2.app/Contents/Resources/game/` | 运行时游戏数据目录（`*.pak`、`IC/`、`grp/`、`mv000.ass`、`system.ini`、`d3d.ini`） |
 | `scripts/launch_wa2.command` | 双击启动脚本（支持 `WA2_GAME_ROOT` 环境变量指定游戏资源目录） |
 | `scripts/gen_graphics_abi_macos.py` | 基于 `scripts/d3d9-headers/`（MinGW-w64 头文件）生成 D3D9 `source_abi.hpp` |

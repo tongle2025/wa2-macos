@@ -37,6 +37,28 @@ brew install cmake sdl2 ffmpeg
 - **独立存档目录**：
   `~/Library/Application Support/WHITE ALBUM2/`（与 Windows `Documents\Leaf\WHITE ALBUM2\*.sav` 互通；启动器 `packaging/launch` 通过原生 `--save-dir` 参数挂载外部存档目录，重新打包覆盖 `.app` 不会丢失存档）。
 
+## Special Contents（独立 macOS 应用）
+
+本仓库同样支持将《WHITE ALBUM2 Special Contents》（简体中文版 `WA2_Special_cn.exe`）构建为独立的 Apple Silicon 原生应用 `/Applications/WHITE ALBUM2 Special Contents.app`，与本体完全隔离（独立资源目录、独立存档目录、独立签名与菜单标题）。
+
+### 1. 准备本地自备文件与一次性 Lift 依赖
+- **自备文件**：正版/自备的 `WA2_Special_cn.exe`、Special Contents 运行时资源包（`gcn.pak`、`script_cn.pak`、`fon.pak`、`BGM.PAK`、`SE.PAK`、`VOICE.PAK`、`bak.pak`、`char.pak`、`grp.pak`、`script.pak`、`fnt.pak`、`mv000.pak`、`patch.pak` 等；可选 `script_cn2.pak` 与广播剧外置字幕三件套 `subtext.dat`/`subfont.tga`/`songfont.tga`）。
+- **前置要求**：已先完成本体 `./scripts/lift_wa2.sh`；并安装 Homebrew Python 3.11+、JDK 21 与 Ghidra Headless（首次静态重编译用于恢复回调与 CRT 跳转表，生成完毕后运行期不再依赖）。
+
+### 2. 静态重编译并打包独立 `.app`
+```bash
+./scripts/lift_sc.sh /path/to/WA2_Special_cn.exe
+./scripts/build_sc_app.sh
+```
+- 可选图标：如需自定义图标，可自行放置 `packaging/AppIcon_sc.icns`（已被 `.gitignore` 忽略），再运行 `./scripts/build_sc_app.sh`。
+
+### 3. 放入 SC 游戏资源与存档
+- 将 SC 运行时 `*.pak` / `*.PAK`（以及可选的 `subtext.dat`、`subfont.tga`、`songfont.tga`）放入：
+  `/Applications/WHITE ALBUM2 Special Contents.app/Contents/Resources/game/`
+  （请勿与本体同名 PAK 混放，也不要放入 `.exe`；启动器 `packaging/launch_sc` 会自动检测字幕三件套是否齐全并决定是否启用广播剧字幕。）
+- **独立存档目录**：
+  `~/Library/Application Support/WHITE ALBUM2 Special Contents/Documents/Leaf/WHITE ALBUM2 Special Contents/`（与 Windows 存档互通，与本体存档严格隔离）。
+
 ## 上游与第三方组件署名
 
 本项目基于 [`dorakyuraduang/whitealbum2-Android`](https://github.com/dorakyuraduang/whitealbum2-Android) @ `r0.2.129`（MIT 许可），并保留上游 `engine/` 内的原始许可证与第三方声明。主要依赖及第三方组件包括：

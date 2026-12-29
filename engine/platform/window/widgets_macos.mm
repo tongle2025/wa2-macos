@@ -267,12 +267,16 @@ public:
         @autoreleasepool {
             NSMenu* bar = [[NSMenu alloc] initWithTitle:@"MainMenu"];
             // Keep macOS standard App menu as the first menu item.
+            NSString* appName = NSBundle.mainBundle.infoDictionary[@"CFBundleDisplayName"];
+            if (!appName || appName.length == 0) {
+                appName = @"WHITE ALBUM2";
+            }
             NSMenuItem* appItem = [[NSMenuItem alloc] init];
-            NSMenu* appMenu = [[NSMenu alloc] initWithTitle:@"WHITE ALBUM2"];
-            NSMenuItem* hideItem = [[NSMenuItem alloc] initWithTitle:@"隐藏 WHITE ALBUM2"
+            NSMenu* appMenu = [[NSMenu alloc] initWithTitle:appName];
+            NSMenuItem* hideItem = [[NSMenuItem alloc] initWithTitle:[NSString stringWithFormat:@"隐藏 %@", appName]
                                                               action:@selector(hide:)
                                                        keyEquivalent:@"h"];
-            NSMenuItem* quitItem = [[NSMenuItem alloc] initWithTitle:@"退出 WHITE ALBUM2"
+            NSMenuItem* quitItem = [[NSMenuItem alloc] initWithTitle:[NSString stringWithFormat:@"退出 %@", appName]
                                                               action:@selector(terminate:)
                                                        keyEquivalent:@"q"];
             [appMenu addItem:hideItem];
