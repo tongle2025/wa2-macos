@@ -7,9 +7,10 @@ engine/logs/
 .DS_Store
 *.log
 
-# Copyrighted game binaries, data, and lifted AOT output (NEVER commit to Git!)
+# Copyrighted game binaries, data, artwork icons, and lifted AOT output (NEVER commit to Git!)
 input/
 engine/generated/
+packaging/AppIcon.icns
 *.exe
 *.pak
 *.PAK
